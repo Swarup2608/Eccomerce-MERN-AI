@@ -33,5 +33,11 @@
   },
   "devDependencies": {
     "concurrently": "^10.0.5"
+  },
+  "allowScripts": {
+    "argon2@0.45.1": true,
+    "esbuild@0.28.2": true,
+    "unrs-resolver@1.12.2": true,
+    "fsevents@2.3.3": true
   }
 }

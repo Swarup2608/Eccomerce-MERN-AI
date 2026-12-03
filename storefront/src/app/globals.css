@@ -222,6 +222,11 @@ a:hover{color:var(--color-accent-700)}
 .vk3-chip{min-height:46px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;border:1px solid var(--color-divider);color:var(--color-text);text-decoration:none;transition:background-color .2s,color .2s,border-color .2s;white-space:nowrap}
 .vk3-chip:hover{border-color:var(--color-text);color:var(--color-text)}
 .vk3-chip[aria-current=true]{background:var(--color-text);border-color:var(--color-text);color:var(--color-bg)}
+/* The home chips draw their active fill with a shared motion pill instead, so it can glide between chips. */
+.vk-chip-motion[aria-current=true]{background:transparent}
+@keyframes vk-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.vk-bob{animation:vk-bob 6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.vk-bob{animation:none}}
 .vk3-zoom{transition:transform 1.2s var(--ease)}
 a:hover>.vk3-zoom,a:hover .vk3-zoom{transform:scale(1.05)}
 @keyframes vk3-word{from{transform:translateY(110%) rotate(4deg);opacity:0}to{transform:none;opacity:1}}

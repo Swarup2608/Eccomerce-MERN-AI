@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ProductCard } from "@/components/product-card";
 import { HeroSlider, HomeSearch, Rail, type HeroSlide } from "@/components/home-bits";
+import { ChipNav, CountUp, HeroReveal, Lift, MotionRoot, Reveal, ScrollProgress, SplitHeading, Stagger, StaggerItem, Tilt, WipeIn } from "@/components/home-motion";
 import { SiteHeader } from "@/components/site-header";
 import { getCategoryTree, listProducts, type ProductCardData } from "@/lib/catalog";
 import { formatInr } from "@/lib/money";
@@ -92,11 +93,15 @@ export default async function Home({ searchParams }: PageProps<"/">) {
   const marquee = ["Free shipping over ₹499", "New drops every week", "7-day returns on everything", "Independent makers", "UPI, cards & cash on delivery", "Track every order"];
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+    <MotionRoot>
+      <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+      <ScrollProgress />
       <SiteHeader />
       <main>
         <section style={wrap(16)}>
-          <HeroSlider slides={SLIDES} secondary={{ label: "Browse all products", href: "/products" }} />
+          <HeroReveal>
+            <HeroSlider slides={SLIDES} secondary={{ label: "Browse all products", href: "/products" }} />
+          </HeroReveal>
         </section>
 
         <div aria-hidden style={{ overflow: "hidden", padding: "18px 0", marginTop: 16, borderTop: "1px solid var(--color-divider)", borderBottom: "1px solid var(--color-divider)", fontFamily: "var(--font-heading)", fontSize: 18 }}>
@@ -114,19 +119,10 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           </div>
         </div>
 
-        <section data-reveal="" style={{ ...wrap(56), display: "flex", flexDirection: "column", gap: 24 }}>
+        <Stagger style={{ ...wrap(56), display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
             <HomeSearch />
-            <nav aria-label="Filter new arrivals by category" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              <Link href="/" scroll={false} className="vk3-chip" aria-current={!activeCat}>
-                All
-              </Link>
-              {categories.slice(0, 7).map((category) => (
-                <Link key={category.id} href={`/?cat=${category.slug}`} scroll={false} className="vk3-chip" aria-current={activeCat === category.slug}>
-                  {category.name}
-                </Link>
-              ))}
-            </nav>
+            <ChipNav chips={categories.slice(0, 7).map(({ slug, name }) => ({ slug, name }))} active={activeCat} />
           </div>
           {arrivals?.items.length ? (
             <Rail
@@ -138,20 +134,21 @@ export default async function Home({ searchParams }: PageProps<"/">) {
               }
             >
               {arrivals.items.map((product) => (
-                <div key={product.id}>
+                <StaggerItem key={product.id} from="right">
                   <ProductCard product={product} />
-                </div>
+                </StaggerItem>
               ))}
             </Rail>
           ) : (
             <p style={{ margin: 0, color: muted(60) }}>Nothing here yet — try another category.</p>
           )}
-        </section>
+        </Stagger>
 
         <section style={wrap(56)}>
-          <div data-stagger="" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))", gap: 12 }}>
+          <Stagger style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))", gap: 12 }}>
             {PERKS.map((perk) => (
-              <div key={perk.t} style={{ display: "flex", alignItems: "center", gap: 14, padding: "18px 20px", borderRadius: "var(--box-r,0px)", background: "var(--color-surface)" }}>
+              <StaggerItem key={perk.t}>
+                <Lift style={{ display: "flex", alignItems: "center", gap: 14, padding: "18px 20px", borderRadius: "var(--box-r,0px)", background: "var(--color-surface)" }}>
                 <span style={{ width: 48, height: 48, flex: "none", display: "grid", placeItems: "center", borderRadius: 999, background: "var(--color-bg)", color: "var(--color-accent-700)" }}>
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                     <path d={perk.icon} />
@@ -161,19 +158,18 @@ export default async function Home({ searchParams }: PageProps<"/">) {
                   <b style={{ fontSize: 15, fontWeight: 600 }}>{perk.t}</b>
                   <span style={{ fontSize: 13, color: muted(62) }}>{perk.s}</span>
                 </span>
-              </div>
+                </Lift>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </section>
 
         <section style={wrap(120)}>
-          <h2 data-reveal="" style={{ ...h2, textAlign: "center", marginBottom: 40 }}>
-            Offers for every kind of day
-          </h2>
+          <SplitHeading text="Offers for every kind of day" style={{ ...h2, textAlign: "center", marginBottom: 40 }} />
           <div data-reveal="" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,440px),1fr))", borderRadius: "var(--box-r,0px)", overflow: "hidden", background: "var(--color-surface)" }}>
-            <div style={{ position: "relative", minHeight: 520, overflow: "hidden" }}>
+            <WipeIn style={{ position: "relative", minHeight: 520, overflow: "hidden" }}>
               <span data-speed="0.14" role="img" aria-label="Featured lookbook" style={{ position: "absolute", left: 0, right: 0, top: "-12%", bottom: "-12%", display: "block", background: `var(--color-surface) url(${U("1490481651871-ab68de25d43d")}) center/cover no-repeat` }} />
-            </div>
+            </WipeIn>
             <div style={{ display: "grid", placeItems: "center", padding: "clamp(24px,4vw,56px)", background: "var(--vk-accent-100)" }}>
               <div style={{ width: "100%", maxWidth: 460, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 16, padding: "clamp(24px,3vw,40px)", borderRadius: "var(--box-r,0px)", background: "var(--color-bg)", boxShadow: "var(--shadow-md)" }}>
                 <span style={{ padding: "5px 14px", borderRadius: 999, border: "1px solid var(--color-divider)", fontSize: 13, fontWeight: 500 }}>Offers</span>
@@ -186,7 +182,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
                     [maxOff ? `${maxOff}%` : "₹499", maxOff ? "Top saving" : "Free ship from"],
                   ].map(([value, label]) => (
                     <div key={label} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, padding: "12px 6px", borderRadius: "calc(var(--box-r,0px) * .6)", background: "var(--color-surface)" }}>
-                      <span style={{ fontSize: 26, fontWeight: 700, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{value}</span>
+                      <CountUp value={value ?? ""} style={{ fontSize: 26, fontWeight: 700, lineHeight: 1, fontVariantNumeric: "tabular-nums" }} />
                       <span style={{ fontSize: 11, letterSpacing: ".1em", textTransform: "uppercase", opacity: 0.65 }}>{label}</span>
                     </div>
                   ))}
@@ -235,9 +231,9 @@ export default async function Home({ searchParams }: PageProps<"/">) {
 
         {lists.length ? (
           <section style={wrap(120)}>
-            <div data-stagger="" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))", gap: "40px 32px" }}>
+            <Stagger style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))", gap: "40px 32px" }}>
               {lists.map((list) => (
-                <div key={list.title} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                <StaggerItem key={list.title} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 12, marginBottom: 6, borderBottom: "1px solid var(--color-divider)" }}>
                     <h3 style={{ margin: 0, fontSize: 24, letterSpacing: "-.01em" }}>{list.title}</h3>
                     <Link href={list.href} style={{ fontSize: 14 }}>
@@ -247,20 +243,20 @@ export default async function Home({ searchParams }: PageProps<"/">) {
                   {list.items.map((product) => (
                     <MiniRow key={product.id} product={product} />
                   ))}
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           </section>
         ) : null}
 
         {looks.length ? (
           <section style={wrap(140)}>
-            <h2 data-reveal="" style={{ ...h2, textAlign: "center", maxWidth: 760, margin: "0 auto 48px", fontSize: "clamp(40px,5vw,76px)" }}>
-              Fresh arrivals and new selections.
-            </h2>
+            <SplitHeading text="Fresh arrivals and new selections." style={{ ...h2, textAlign: "center", maxWidth: 760, margin: "0 auto 48px", fontSize: "clamp(40px,5vw,76px)" }} />
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,280px),1fr))", gap: 16, alignItems: "start", paddingBottom: 60 }}>
               {looks.map(({ category, image, count }, i) => (
-                <Link key={category.id} href={`/products?category=${category.slug}`} data-speed={[-0.05, 0.12, -0.08, 0.05][i]} style={{ position: "relative", display: "block", aspectRatio: "3/4", borderRadius: "var(--box-r,0px)", overflow: "hidden", background: "var(--color-surface)", color: "#fff", textDecoration: "none", marginTop: ["0px", "80px", "24px", "96px"][i] }}>
+                <Reveal key={category.id} delay={i * 0.1} style={{ marginTop: ["0px", "80px", "24px", "96px"][i] }}>
+                <Tilt speed={[-0.05, 0.12, -0.08, 0.05][i]}>
+                <Link href={`/products?category=${category.slug}`} style={{ position: "relative", display: "block", aspectRatio: "3/4", borderRadius: "var(--box-r,0px)", overflow: "hidden", background: "var(--color-surface)", color: "#fff", textDecoration: "none" }}>
                   {image ? <span role="img" aria-label={category.name} className="vk3-zoom" style={{ position: "absolute", inset: 0, display: "block", background: `var(--color-surface) url(${image}) center/cover` }} /> : null}
                   <span aria-hidden style={{ position: "absolute", inset: 0, display: "block", background: "linear-gradient(0deg,rgba(12,12,12,.55),rgba(12,12,12,0) 45%)" }} />
                   <span style={{ position: "absolute", top: 14, right: 14, display: "flex", alignItems: "center", gap: 6 }}>
@@ -278,6 +274,8 @@ export default async function Home({ searchParams }: PageProps<"/">) {
                     </span>
                   </span>
                 </Link>
+                </Tilt>
+                </Reveal>
               ))}
             </div>
           </section>
@@ -285,12 +283,12 @@ export default async function Home({ searchParams }: PageProps<"/">) {
 
         <section style={{ ...wrap(100), paddingBottom: 96 }}>
           <div style={{ position: "relative", borderRadius: "var(--box-r,0px)", background: "var(--color-surface)", padding: "clamp(56px,8vw,120px) 24px", overflow: "hidden", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 22 }}>
-            {FLOATERS.map(([id, x, y, w, r, speed]) => (
-              <span key={id} data-speed={speed} aria-hidden className="vk-hide-sm" style={{ position: "absolute", left: x, top: y, width: w, aspectRatio: "1/1", display: "block", borderRadius: "calc(var(--box-r,0px) * .7)", background: `var(--color-bg) url(${U(id, 400)}) center/cover`, boxShadow: "var(--shadow-md)", transform: `rotate(${r})` }} />
+            {FLOATERS.map(([id, x, y, w, r, speed], i) => (
+              <span key={id} data-speed={speed} aria-hidden className="vk-hide-sm" style={{ position: "absolute", left: x, top: y, width: w, display: "block" }}>
+                <span className="vk-bob" style={{ display: "block", aspectRatio: "1/1", borderRadius: "calc(var(--box-r,0px) * .7)", background: `var(--color-bg) url(${U(id, 400)}) center/cover`, boxShadow: "var(--shadow-md)", rotate: r, animationDelay: `${i * -1.5}s` }} />
+              </span>
             ))}
-            <h2 data-reveal="" style={{ position: "relative", margin: 0, fontSize: "clamp(56px,10vw,160px)", lineHeight: 0.9, letterSpacing: "-.05em" }}>
-              Made to be kept
-            </h2>
+            <SplitHeading text="Made to be kept" style={{ position: "relative", margin: 0, fontSize: "clamp(56px,10vw,160px)", lineHeight: 0.9, letterSpacing: "-.05em" }} />
             <p style={{ position: "relative", margin: 0, fontSize: 17, maxWidth: 420, color: muted(68) }}>Create an account for saved bags across devices, a wishlist and live order tracking.</p>
             <div style={{ position: "relative", display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
               <Link href="/register" className="btn btn-primary" style={{ minHeight: 52, minWidth: 180 }}>
@@ -303,6 +301,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           </div>
         </section>
       </main>
-    </div>
+      </div>
+    </MotionRoot>
   );
 }

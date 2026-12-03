@@ -22,7 +22,10 @@ export function ChatView() {
   const [error, setError] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => endRef.current?.scrollIntoView({ block: "end", behavior: "smooth" }), [entries, busy, progress]);
+  // Braces matter: browsers now return a Promise from scrollIntoView, and an effect may only return a cleanup function.
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ block: "end", behavior: "smooth" });
+  }, [entries, busy, progress]);
 
   async function send(text: string) {
     const content = text.trim();
